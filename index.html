@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+
+<html lang="ru"><head><meta charset="utf-8"/><meta content="width=device-width,initial-scale=1" name="viewport"/>
+<title>ИКТ-конструктор — от идеи до интерактивного задания</title>
+<style>
+:root{--bg:#f3f6fa;--text:#192b40;--muted:#64748b;--line:#d8e2ed;--navy:#244777;--teal:#08786f;--pale:#eaf6f4}*{box-sizing:border-box}body{margin:0;background:var(--bg);color:var(--text);font:15px/1.5 system-ui,-apple-system,'Segoe UI',sans-serif}.wrap{max-width:1130px;margin:auto;padding:20px 16px 42px}.hero{background:linear-gradient(115deg,#213e75,#167a75);border-radius:20px;color:#fff;padding:24px 28px}.hero h1{margin:0 0 5px;font-size:26px}.hero p{margin:0;color:#e3f2f2}.flow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:18px 0}.flow button{background:white;border:1.5px solid var(--line);border-radius:14px;padding:13px 17px;text-align:left;font:inherit;color:var(--text);cursor:pointer}.flow button.active{border-color:#267e79;background:var(--pale)}.flow strong{display:block}.flow small{color:var(--muted)}.layout{display:grid;grid-template-columns:1fr 1fr;align-items:start;gap:17px}.panel{background:white;border:1px solid var(--line);border-radius:17px;padding:23px;box-shadow:0 2px 16px #26395b0a}.panel h2{font-size:19px;margin:0 0 16px;color:var(--navy)}.field{margin:0 0 15px}label{display:block;font-size:13px;font-weight:700;margin-bottom:6px}input,select,textarea{display:block;width:100%;font:inherit;color:var(--text);background:white;border:1px solid #bbc9da;border-radius:10px;padding:11px 12px}input:focus,select:focus,textarea:focus,button:focus-visible{outline:3px solid #9ec6e7;outline-offset:1px}textarea{resize:vertical;min-height:110px}.two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.grade{display:flex;gap:7px}.grade label{flex:1;text-align:center;border:1px solid var(--line);border-radius:9px;padding:9px 0;margin:0;cursor:pointer}.grade input{display:inline;width:auto;margin-right:6px}.helper{font-size:12px;color:var(--muted);margin:5px 0 0}.callout{background:#eef5fe;border:1px solid #d5e6fa;border-radius:12px;padding:12px 14px;font-size:13px;margin-bottom:15px}.btn{font:inherit;font-weight:700;border-radius:10px;padding:11px 16px;border:1px solid var(--line);background:white;color:var(--navy);cursor:pointer}.btn.primary{background:var(--teal);border-color:var(--teal);color:white}.btn:hover{filter:brightness(.97)}.btn:disabled{opacity:.5;cursor:not-allowed}.buttons{display:flex;flex-wrap:wrap;gap:8px}.output{min-height:390px;background:#f8fafc;font:12.8px/1.65 ui-monospace,SFMono-Regular,Consolas,monospace;white-space:pre-wrap}.status{min-height:20px;color:#08786f;font-weight:650;font-size:12px;margin-top:9px}.hidden{display:none!important}.step-badge{font-weight:800;color:var(--teal);font-size:12px;letter-spacing:.04em}.hr{border:0;border-top:1px solid var(--line);margin:19px 0}.footer{color:var(--muted);font-size:12px;text-align:center;margin-top:18px}@media(max-width:860px){.layout{grid-template-columns:1fr}.output{min-height:245px}}@media(max-width:560px){.two,.flow{grid-template-columns:1fr}.panel{padding:17px}.hero h1{font-size:22px}.hero{padding:20px}}
+
+.hero h1{letter-spacing:.025em}.hero p{font-size:15px}.output{min-height:340px}.btn.primary{min-height:44px}.footer{font-size:13px}.callout{line-height:1.55}.flow button{min-height:64px} @media(max-width:560px){.output{min-height:230px}}</style></head><body><main class="wrap">
+<header class="hero"><h1>ИКТ-КОНСТРУКТОР</h1><p>От идеи до интерактивного задания</p></header>
+<nav aria-label="Этапы работы" class="flow"><button class="active" id="tab1" type="button"><strong>1. Получить три идеи</strong><small>Параметры урока → промпт → ответ ИИ</small></button><button id="tab2" type="button"><strong>2. Создать HTML-задание</strong><small>Вставить выбранную идею → новый промпт</small></button></nav>
+<div class="layout"><section class="panel">
+<section id="step1"><div class="step-badge">ШАГ 1 ИЗ 2</div><h2>Параметры фрагмента урока</h2><div class="callout">Заполните параметры, скопируйте готовый промпт в нейросеть и получите три идеи интерактивного задания.</div>
+<div class="field"><label>Класс</label><div class="grade"><label><input name="grade" type="radio" value="1"/>1</label><label><input checked="" name="grade" type="radio" value="2"/>2</label><label><input name="grade" type="radio" value="3"/>3</label><label><input name="grade" type="radio" value="4"/>4</label></div></div>
+<div class="two"><div class="field"><label for="subject">Предмет</label><select id="subject"><option>Русский язык</option><option>Математика</option><option>Литературное чтение</option><option>Белорусский язык</option><option>Белорусская литература</option><option>Человек и мир</option><option>Изобразительное искусство</option><option>Музыка</option><option>Трудовое обучение</option><option>Основы безопасности жизнедеятельности</option><option>Другой предмет</option></select></div><div class="field"><label for="stage">Этап урока</label><select id="stage"><option>Мотивация и целеполагание</option><option>Актуализация знаний</option><option>Создание проблемной ситуации</option><option>Изучение нового материала</option><option selected="">Первичное закрепление</option><option>Применение знаний</option><option>Контроль и самопроверка</option><option>Рефлексия</option></select></div></div>
+<div class="field"><label for="topic">Тема урока *</label><input id="topic" placeholder="Например: Счёт десятками"/></div>
+<div class="field"><label for="goal">Чему должны научиться дети? (необязательно)</label><input id="goal" placeholder="Например: образовывать десятки из единиц"/></div>
+<div class="two"><div class="field"><label for="duration">Время на фрагмент</label><select id="duration"><option value="3">3 минуты</option><option selected="" value="5">5 минут</option><option value="7">7 минут</option><option value="10">10 минут</option><option value="12">12 минут</option></select></div><div class="field"><label for="device">Как используется экран?</label><select id="device"><option>Интерактивная доска</option><option>Компьютер учителя и проектор</option><option>Планшеты или компьютеры учащихся</option><option>Подобрать по задаче</option></select></div></div>
+<div class="field"><label for="material">Учебный материал (необязательно)</label><textarea id="material" placeholder="Слова, числа, текст, примеры или особенности класса. Можно не заполнять." rows="3"></textarea></div>
+<button class="btn primary" id="makeIdeas" type="button">Сформировать промпт для трёх идей</button></section>
+<section class="hidden" id="step2"><div class="step-badge">ШАГ 2 ИЗ 2</div><h2>Создание интерактивного HTML-задания</h2><div class="callout">Выберите одну из трёх идей, предложенных нейросетью, и вставьте её ниже. Готовый промпт поможет превратить идею в HTML-задание.</div>
+<div class="field"><label for="chosenIdea">Выбранная идея из ответа ИИ *</label><textarea id="chosenIdea" placeholder="Вставьте сюда текст ОДНОЙ идеи, которую вы выбрали. Не нужно вставлять все три." rows="9"></textarea><p class="helper">При желании дополните идею своими пожеланиями.</p></div>
+
+<div class="field"><label for="type">Формат или игровой сюжет (необязательно)</label><select id="type"><option value="auto">Оставить выбранную идею</option><optgroup label="Упражнения"><option>Выбор ответа</option><option>Верно или неверно</option><option>Сопоставление пар</option><option>Классификация</option><option>Восстановление последовательности</option><option>Заполнение пропусков</option><option>Поиск и исправление ошибки</option><option>Найди лишнее</option><option>Работа с интерактивной схемой</option></optgroup><optgroup label="Игры"><option>Лабиринт знаний</option><option>Квест с разными миссиями</option><option>Детектив</option><option>Исправь робота</option><option>Мемори</option><option>Найди пару</option><option>Собери пазл</option><option>Бинго</option><option>Построй маршрут</option><option>Поле чудес</option><option>Викторина</option><option>Путешествие</option><option>Собери картинку</option><option>Колесо заданий</option></optgroup><optgroup label="Исследование"><option>Интерактивная модель</option><option>Мини-эксперимент</option><option>Конструктор схемы</option><option>История с выбором решений</option><option>Виртуальная лаборатория</option><option>Свободный конструктор</option></optgroup></select><p class="helper">Оставьте идею как есть или выберите другой формат. Учебная цель сохранится.</p></div>
+<div class="field"><label for="wishes">Ваши пожелания (необязательно)</label><textarea id="wishes" rows="3" placeholder="Например: 5 заданий, герой-лисёнок, два уровня сложности, без таймера, подсказки при ошибке..."></textarea></div>
+<div class="callout" style="background:#eef8f1;border-color:#c6e6d0"><b>Предметная самопроверка включена автоматически:</b> промпт для создания HTML требует от нейросети проверить каждый вопрос, все варианты ответов, эталоны и логику оценивания до выдачи файла. Дополнительный запрос не нужен. Педагогу всё равно следует просмотреть готовое задание: нейросеть может ошибаться.</div><div class="buttons"><button class="btn primary" id="makeHTML" type="button">Сформировать промпт для HTML-задания</button><button class="btn" id="back" type="button">← Вернуться к параметрам</button></div></section>
+</section><section class="panel"><h2 id="resultTitle">Готовый промпт для нейросети</h2><p class="helper" id="resultHelp">Скопируйте запрос в нейросеть, чтобы получить три идеи.</p><textarea class="output" id="output" placeholder="Здесь появится промпт..." readonly=""></textarea><div class="buttons" style="margin-top:12px"><button class="btn primary" id="copy" type="button">Скопировать промпт</button><button class="btn" id="save" type="button">Сохранить .txt</button></div><div aria-live="polite" class="status" id="status"></div>
+<div class="callout hidden" id="nextBox" style="margin-top:15px"><b>Что дальше?</b> Отправьте промпт в сторонний ИИ. Получив три идеи, выберите одну и вернитесь в конструктор.<div style="margin-top:10px"><button class="btn primary" id="next" type="button">Перейти к созданию задания →</button></div></div>
+<div class="callout hidden" id="finishBox" style="margin-top:15px">Скопируйте промпт в нейросеть. Скачайте полученный HTML-файл или сохраните код как файл с расширением .html. Откройте его в браузере и проверьте задание перед уроком. Готовое автономное задание можно использовать без интернета.</div></section></div>
+<p class="footer">Генератор и готовые автономные HTML-задания работают без интернета. Для создания идей и заданий в онлайн-нейросети нужен интернет.</p>
+</main><script>
+'use strict';
+const $=id=>document.getElementById(id);
+let activeStep=1;
+const saved={1:"",2:""};
+const clean=s=>String(s||'').trim();
+const val=id=>clean($(id).value);
+function params(){return {grade:document.querySelector('input[name="grade"]:checked').value,subject:val('subject'),topic:val('topic'),stage:val('stage'),goal:val('goal'),duration:val('duration'),device:val('device'),material:val('material')};}
+function basics(d){return `Класс: ${d.grade}.\nПредмет: ${d.subject}.\nТема: ${d.topic}.\nЭтап урока: ${d.stage}.\nПродолжительность фрагмента: ${d.duration} минут.\nУчебный результат: ${d.goal || 'сформулируй конкретный результат в соответствии с темой и возрастом'}.\nРабота с экраном: ${d.device}.\n${d.material?'Учебный материал учителя: '+d.material+'\n':''}`;}
+function ideasPrompt(d){return `Ты — опытный учитель начальных классов и создатель интерактивных образовательных ресурсов.
+
+${basics(d)}
+Предложи ровно три оригинальные, содержательно разные идеи интерактивного HTML-задания для этого фрагмента урока.
+- Начинай с учебной задачи, а не с названия игры. Учитывай возраст, этап урока, время и оборудование. Для проектора предусматривай коллективное обсуждение и управление учителем, а не индивидуальные нажатия всех детей.
+- Идеи должны различаться учебными действиями и способами взаимодействия, а не только оформлением. Рассмотри динамические модели, конструкторы, преобразование объектов, интерактивные схемы, поиск ошибок, эксперименты, игры, тренажёры и любые другие уместные возможности. Это примеры, а не обязательные шаблоны. Не своди всё к викторинам и не усложняй простое упражнение искусственным сюжетом.
+- Каждая идея должна быть реализуема в одном автономном HTML-файле без интернета и внешних ресурсов. Перед тем как предлагать примеры, независимо проверь каждое условие и все возможные правильные ответы. Для заданий с единственным выбором убедись, что ровно один ответ удовлетворяет условию; иначе измени вопрос или варианты. Для открытых заданий учитывай все допустимые ответы. Не выдумывай цитаты из учебника. Используй язык учебного материала; для белорусского языка и чтения на белорусском языке — белорусский язык интерфейса, если учитель не указал иное.
+
+Для каждой идеи кратко дай:
+1. Название.
+2. Суть задания и 2–3 конкретных примера (или один содержательный сценарий для модели).
+3. Что делает ребёнок и что меняется на экране.
+4. Понятную ребёнку инструкцию: что сделать, с чем и как.
+5. Чему помогает научиться задание и чем полезна интерактивность.
+
+Перед выводом сделай внутреннюю проверку примеров каждой идеи на неоднозначность, несколько верных вариантов, неверные проверочные слова, возрастную непосильность и несоответствие инструкции. Исправь проблемные примеры, не оставляя сомнительных вопросов. Ответ должен быть компактным: три идеи, каждая отдельным блоком, без HTML-кода. Учитель выберет одну.`;}
+function mechanics(t){const r={'Поле чудес':'Покажи скрытое слово, открывай буквы по правилам игры, обеспечь осмысленные учебные подсказки и возможность завершить раунд.','Построй маршрут':'Действия ребёнка изменяют маршрут на карте.','Колесо заданий':'Колесо выбирает доступное задание; результат выбора связан с содержанием.','Собери пазл':'Части действительно собираются в целое по смыслу или форме.','История с выбором решений':'Выбор меняет дальнейшие события и показывает последствия.','Лабиринт знаний':'Сделай настоящую карту с маршрутами, развилками, текущим положением и выходом; не цепочку экранов-вопросов.','Квест с разными миссиями':'Разные взаимосвязанные миссии (поиск, сборка, исправление, применение ключа), а не серия одинаковых тестов.','Детектив':'Содержательные улики, их анализ и итоговая разгадка; не обычная викторина.','Исправь робота':'Исправление разных типов ошибок робота должно реально менять его действия или результат.','Мемори':'Карточки реально переворачиваются, ребёнок запоминает положения и собирает пары.','Интерактивная модель':'Дети изменяют объекты/параметры и наблюдают последствия, не отвечают только на тест.','Мини-эксперимент':'Предположение, изменение условия и наблюдение результата должны работать интерактивно.'};return r[t]||'Реализуй механику выбранного формата, не подменяя её серией однотипных вопросов.';}
+function htmlPrompt(d,idea){const t=val("type"), wishes=val("wishes");return `Ты — опытный разработчик интерактивных HTML-заданий и учитель начальных классов. Создай один полностью работающий автономный HTML-файл по выбранной идее.
+
+${basics(d)}
+ВЫБРАННАЯ ИДЕЯ:
+${idea}
+
+КОРРЕКТИВЫ УЧИТЕЛЯ:
+Формат: ${t==='auto'?'Сохранить формат выбранной идеи.':t+'. '+mechanics(t)}
+Пожелания: ${wishes||'Нет дополнительных пожеланий.'}
+Если учитель выбрал другой формат или указал пожелания, адаптируй исходную идею к ним, сохранив учебную цель, возраст и тему. Явные корректировки учителя имеют приоритет над исходной механикой, но не над предметной правильностью и автономностью. Не превращай выбранный игровой сюжет в обычный тест с декоративным названием.
+
+СОДЕРЖАНИЕ И МЕХАНИКА
+- Сохрани учебную цель и механику идеи с учётом корректировок учителя. Не превращай модель или конструктор в тест. Для исследования обеспечь реальное изменение объектов и наблюдение последствий; для игры — работающую игровую механику; для тренажёра — корректные задания и проверку. Не добавляй баллы, таймер, уровни или экран результата, если они не нужны.
+- Проверь каждое условие, вычисление, слово, классификацию и эталон. Если пример ошибочен, исправь его без изменения цели. Не выдумывай цитаты. Для открытых заданий допускай разные корректные решения; не требуй единственного ответа. Для моделей проверь правила изменения параметров и научную корректность; условную модель обозначь как модель.
+АВТОМАТИЧЕСКИЙ ЦИКЛ КАЧЕСТВА В ЭТОМ ЖЕ ЗАПРОСЕ — БЕЗ ДОПОЛНИТЕЛЬНЫХ ДЕЙСТВИЙ УЧИТЕЛЯ
+Выполни последовательно, прежде чем отдавать готовый HTML:
+ЭТАП А. Разработай полный учебный набор заданий, вариантов, правильных ответов, коротких обоснований и инструкций, но пока не показывай его пользователю.
+ЭТАП Б. Представь, что ты независимый предметный рецензент: реши КАЖДОЕ задание заново, НЕ глядя на исходный эталон, и проверь КАЖДЫЙ вариант (включая все отвлекающие). Сопоставь результат с эталоном. Укажи для себя причины, по которым неверны альтернативы. Если формулировка допускает несколько корректных ответов, не помечай их ошибочными: исправь варианты или явно используй множественный выбор.
+ЭТАП В. Пересмотри и исправь всё, что вызывает неоднозначность, предметную ошибку, противоречие между словом и картинкой или не соответствует возрасту. Не придумывай искусственные неправильные слова там, где нужен реальный языковой материал. Если нет уверенности в правильности конкретного факта — замени его на проверяемый и однозначный пример.
+ЭТАП Г. Создай HTML по ПРОВЕРЕННЫМ данным. Проверь, что JS сверяет ответы с данными правильно и не полагается на устаревшие индексы. После сборки сверь каждый экран с данными: вопрос, вариант, отметка верного ответа, подсказки и результат.
+ЭТАП Д. При необходимости встрои автоматическую структурную валидацию в JS: если вопрос с единственным выбором, массив вариантов должен содержать ровно один отмеченный правильным ответ; если множественный выбор — по меньшей мере один. Проверь отсутствие дубликатов вариантов, пустых вопросов, неверных индексов и рассогласования ключей при перемешивании. ПРЕДУПРЕЖДЕНИЕ: структурная валидация не заменяет предметную проверку смысла, поэтому сначала обязателен этап Б.
+ЭТАП Е. Только после завершения всех этих проверок выдай пользователю полный готовый HTML. Не требуй отдельного запроса на аудит, не перекладывай повторную проверку на пользователя и не показывай черновые вопросы. Если запуск HTML недоступен, не заявляй, что реальное тестирование выполнено.
+
+СТРОГАЯ ПРЕДМЕТНАЯ ПРОВЕРКА КАЖДОГО ЗАДАНИЯ (ОБЯЗАТЕЛЬНО)
+- Сначала сформируй набор заданий и отдельный эталон для каждого. Для ВСЕХ вариантов ответа в каждом задании проверь соответствие формулировке вопроса, включая отвлекающие ответы. Не определяй правильность только по заранее записанному индексу; логически докажи, почему каждый вариант подходит или не подходит. Если правильных ответов несколько, используй множественный выбор с ясной инструкцией «Выбери все подходящие ответы» и соответствующей проверкой ИЛИ перепиши варианты так, чтобы остался ровно один однозначный ответ. Никогда не отмечай правильный по смыслу вариант как ошибочный ради формата игры.
+- Особенно для русского и белорусского языков: проверочное слово должно относиться к тому же корню и действительно проверять нужную орфограмму. При проверке парного согласного на конце слова или перед другим согласным после проверяемого согласного должен следовать гласный звук либо сонорный согласный согласно изучаемому правилу. Например, для «зу?»: «зубы», «зубок» и «зубной» могут подтверждать букву Б; нельзя помещать их в варианты единственного выбора и засчитывать только один. Для «моро?» используй «морозы» (проверяем З), не путай с неподходящими по смыслу словами. Проверяй ударение, фонетику, морфемный состав, реальность и значение каждого слова.
+- Для математики независимо пересчитывай все выражения, ограничения, допустимые ответы и граничные случаи. Для окружающего мира, ОБЖ и других предметов проверяй научную и практическую корректность, не предлагай опасных действий. Для чтения не придумывай детали произведения и цитаты, если текст не дан.
+- Для каждого задания создай в коде явные данные с корректными вариантами и эталоном; валидируй соответствие эталона условию. Если в задании заявлен ОДИН правильный вариант, ты обязан предметно проверить, что он единственный по смыслу, а в коде автоматически удостовериться, что лишь один вариант помечен правильным. Структурная проверка пометок не является доказательством смысловой правильности. Не используй проверки, которые отбрасывают другие равноправные ответы.
+- Проведи отдельный внутренний предметный аудит всех элементов перед написанием кода и повтори его по готовым данным после написания кода; при неоднозначности исправь сам вопрос, варианты и логику проверки до выдачи результата. Не сообщай, что реальный запуск или независимая проверка выполнены, если этого не было.
+
+- Если нужно найти неизвестное, не показывай ответ заранее ни в числах, ни в подписях, ни на рисунке, если рисунок не является намеренной опорой для решения. Чётко различай известные данные и вопрос. Для прямых и обратных задач меняй именно неизвестный компонент и формулируй полный вопрос.
+
+ИНТЕРФЕЙС ДЛЯ ДЕТЕЙ
+- Крупный текст, понятные кнопки, дружелюбное оформление, хороший контраст, адаптация к указанному оборудованию, без горизонтальной прокрутки. Все основные действия доступны мышью и касанием; если есть перетаскивание, предусмотрена альтернатива нажатием. Для проектора сделай элементы читаемыми издалека.
+- На каждом экране короткая конкретная инструкция языком ребёнка указанного класса: что сделать, с каким объектом, как это сделать и как увидеть результат. Не используй непонятные термины, неопределённые подписи, незаконченные вопросы. Инструкция обязана соответствовать реальным элементам управления. Используй язык учебного материала; для белорусского языка и чтения на белорусском языке — белорусский интерфейс, если не указано иное.
+- При ошибке дай возможность исправить ответ; при необходимости короткая содержательная подсказка без преждевременной выдачи решения. Не требуй письменного объяснения после каждого действия. В свободной модели показывай последствия действий вместо оценки «верно/неверно».
+
+ТЕХНИЧЕСКИЕ ТРЕБОВАНИЯ
+- Один HTML-файл: DOCTYPE, UTF-8, viewport, корректный lang, встроенные CSS и JavaScript; при необходимости встроенный SVG. Никаких CDN, внешних библиотек, картинок, шрифтов, API, fetch или сетевых запросов. Файл должен работать локально при открытии двойным щелчком без интернета.
+- Код полный, без заглушек и неработающих кнопок. Не вставляй пользовательский текст через innerHTML. Все обработчики и элементы существуют. Для заданий с проверкой используй значения или стабильные ID, а не позиции кнопок; при перемешивании сохрани правильность. Не допускай двойного зачёта, тупиков и выхода за границы массива. Обеспечь сброс всех состояний при повторном запуске, если он предусмотрен. Для моделей обеспечь корректную реакцию на крайние значения и возврат к исходному состоянию.
+- Перед выдачей проверь предметную правильность, синтаксис и логику, мысленно пройди все предусмотренные сценарии: запуск, действия ребёнка, ошибки, исправление, завершение и повторный запуск (если применимо). Проверь, что инструкция понятна без объяснений разработчика. Не заявляй о реальном тестировании, если не запускал код.
+
+ВЫВОД: создай скачиваемый HTML-файл, если это доступно, иначе выдай полный код одним блоком html без сокращений. Кратко объясни, как сохранить файл с расширением .html и открыть его в браузере. Напомни учителю проверить упражнение перед уроком, в том числе без интернета.`;}
+function status(s){$('status').textContent=s;}
+function setStep(n){activeStep=n;$('step1').classList.toggle('hidden',n!==1);$('step2').classList.toggle('hidden',n!==2);$('tab1').classList.toggle('active',n===1);$('tab2').classList.toggle('active',n===2);$('resultHelp').textContent=n===1?'Скопируйте запрос в нейросеть, чтобы получить три идеи.':'Скопируйте запрос в нейросеть, чтобы создать HTML-задание.';$('output').value=saved[n];$('nextBox').classList.toggle('hidden',n!==1||!saved[1]);$('finishBox').classList.toggle('hidden',n!==2||!saved[2]);status('');}
+function createIdeas(){const d=params();if(!d.topic){$('topic').focus();return status('Укажите тему урока.');}setStep(1);$('output').value=saved[1]=ideasPrompt(d);$('nextBox').classList.remove('hidden');status('Первый промпт готов. Отправьте его в сторонний ИИ.');}
+function createHtml(){const d=params(),idea=val('chosenIdea');if(!d.topic){setStep(1);$('topic').focus();return status('Укажите тему урока.');}if(!idea){$('chosenIdea').focus();return status('Вставьте одну выбранную идею из ответа ИИ.');}$('output').value=saved[2]=htmlPrompt(d,idea);$('finishBox').classList.remove('hidden');status('Второй промпт готов. Скопируйте его в сторонний ИИ.');}
+$('tab1').addEventListener('click',()=>setStep(1));$('tab2').addEventListener('click',()=>setStep(2));$('next').addEventListener('click',()=>setStep(2));$('back').addEventListener('click',()=>setStep(1));$('makeIdeas').addEventListener('click',createIdeas);$('makeHTML').addEventListener('click',createHtml);
+$('step1').addEventListener('input',()=>{saved[1]='';saved[2]='';$('output').value='';$('nextBox').classList.add('hidden');status('Параметры изменены. Сформируйте промпт заново.');});
+$('step2').addEventListener('input',()=>{saved[2]='';$('output').value='';$('finishBox').classList.add('hidden');status('');});
+// Clipboard API недоступен в части браузеров для локальных file:// страниц.
+// Поэтому сначала используем совместимый способ копирования прямо из обработчика клика.
+function legacyCopy(text){
+  const el=document.createElement('textarea');
+  el.value=text;
+  el.setAttribute('readonly','');
+  el.style.position='fixed';
+  el.style.left='-9999px';
+  el.style.top='0';
+  el.style.opacity='0';
+  document.body.appendChild(el);
+  el.focus();
+  el.select();
+  el.setSelectionRange(0,el.value.length);
+  let copied=false;
+  try{copied=!!document.execCommand('copy');}catch(e){}
+  document.body.removeChild(el);
+  return copied;
+}
+$('copy').addEventListener('click',()=>{
+  const s=$('output').value;
+  if(!s.trim())return status('Сначала сформируйте промпт.');
+  if(legacyCopy(s))return status('Промпт скопирован.');
+  // Асинхронный API — дополнительный вариант, если execCommand недоступен.
+  if(navigator.clipboard && typeof navigator.clipboard.writeText==='function'){
+    navigator.clipboard.writeText(s).then(()=>status('Промпт скопирован.')).catch(()=>{
+      $('output').focus();$('output').select();
+      status('Браузер ограничил копирование. Текст выделен — нажмите Ctrl+C.');
+    });
+  }else{
+    $('output').focus();$('output').select();
+    status('Браузер ограничил копирование. Текст выделен — нажмите Ctrl+C.');
+  }
+});
+$('save').addEventListener('click',()=>{const s=val('output');if(!s)return status('Сначала сформируйте промпт.');const blob=new Blob(['\ufeff'+s],{type:'text/plain;charset=utf-8'}),url=URL.createObjectURL(blob),a=document.createElement('a');a.href=url;a.download=activeStep===1?'prompt_tri_idei.txt':'prompt_sozdat_html.txt';a.click();setTimeout(()=>URL.revokeObjectURL(url),2000);status('Промпт сохранён.');});
+</script></body></html>
